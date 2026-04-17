@@ -33,7 +33,7 @@
 | #  | Milestone                        | Status | Depende de | Entrega principal                                    |
 |----|----------------------------------|--------|------------|------------------------------------------------------|
 | M1 | Fundação — Projeto + Layout      | ✅     | —          | Projeto rodando com layout base e rotas              |
-| M2 | Kanban Core                      | ⬜     | M1         | Kanban visual com cards, drag-and-drop e alertas     |
+| M2 | Kanban Core                      | ✅     | M1         | Kanban visual com cards, drag-and-drop e alertas     |
 | M3 | Operação da Vendedora            | ⬜     | M2         | Painel do lead, observações, follow-ups, calendário  |
 | M4 | Dashboard Gerencial              | ⬜     | M2         | Indicadores em tempo real para gestão                |
 | M5 | Auth + Banco (Supabase)          | ⬜     | M1         | Login funcional, RLS, dados reais no lugar dos mocks |
@@ -166,6 +166,12 @@ Projeto roda localmente. Layout base aparece com sidebar, header e navegação. 
 
 ---
 
+**Critério de conclusão do M2:** ✅ Kanban carrega com leads mockados em cada coluna. Cards exibem nome, canal com ícone e cor, tempo de espera em tempo real, faixa de valor e badge de follow-up. Drag-and-drop funciona (desktop e mobile touch via @hello-pangea/dnd). Cards mudam de cor conforme o tempo: verde (<1h), amarelo (1–3h), vermelho pulsante (>3h). Painel lateral (LeadDrawer) abre ao clicar no card com dados completos, histórico de movimentações, observações e follow-ups.
+
+**Concluído em:** 2026-04-17 | Branch: `feature/kanban-core`
+
+---
+
 ---
 
 ## MILESTONE 2 — Kanban Core
@@ -180,10 +186,10 @@ Projeto roda localmente. Layout base aparece com sidebar, header e navegação. 
 
 | #   | Tarefa                                                             | Status |
 |-----|--------------------------------------------------------------------|--------|
-| 2.1a | Criar página `/kanban` com componente `KanbanBoard`              | ⬜     |
-| 2.1b | Criar componente `KanbanColumn` — etapa do funil + contador      | ⬜     |
-| 2.1c | Renderizar as 8 colunas com dados mockados                       | ⬜     |
-| 2.1d | Scroll horizontal no Kanban para funcionar no mobile             | ⬜     |
+| 2.1a | Criar página `/kanban` com componente `KanbanBoard`              | ✅     |
+| 2.1b | Criar componente `KanbanColumn` — etapa do funil + contador      | ✅     |
+| 2.1c | Renderizar as 8 colunas com dados mockados                       | ✅     |
+| 2.1d | Scroll horizontal no Kanban para funcionar no mobile             | ✅     |
 
 **Colunas do funil:**
 
@@ -204,12 +210,12 @@ Projeto roda localmente. Layout base aparece com sidebar, header e navegação. 
 
 | #   | Tarefa                                                              | Status |
 |-----|---------------------------------------------------------------------|--------|
-| 2.2a | Criar componente `LeadCard` com nome, canal, timestamp e badge    | ⬜     |
-| 2.2b | Ícone do canal de origem (WhatsApp / Instagram / Messenger)       | ⬜     |
-| 2.2c | Contador de tempo em espera (atualiza em tempo real no cliente)    | ⬜     |
-| 2.2d | Badge da etapa atual do funil                                     | ⬜     |
-| 2.2e | Faixa de valor resumida no card (se houver)                       | ⬜     |
-| 2.2f | Badge de follow-up agendado no card (se houver)                   | ⬜     |
+| 2.2a | Criar componente `LeadCard` com nome, canal, timestamp e badge    | ✅     |
+| 2.2b | Ícone do canal de origem (WhatsApp / Instagram / Messenger)       | ✅     |
+| 2.2c | Contador de tempo em espera (atualiza em tempo real no cliente)    | ✅     |
+| 2.2d | Badge da etapa atual do funil                                     | ✅     |
+| 2.2e | Faixa de valor resumida no card (se houver)                       | ✅     |
+| 2.2f | Badge de follow-up agendado no card (se houver)                   | ✅     |
 
 ---
 
@@ -217,11 +223,11 @@ Projeto roda localmente. Layout base aparece com sidebar, header e navegação. 
 
 | #   | Tarefa                                                            | Status |
 |-----|-------------------------------------------------------------------|--------|
-| 2.3a | Card `verde` → menos de 1h sem resposta                         | ⬜     |
-| 2.3b | Card `amarelo` → entre 1h e 3h sem resposta                     | ⬜     |
-| 2.3c | Card `vermelho pulsante` → mais de 3h sem resposta              | ⬜     |
-| 2.3d | Criar animação CSS de pulso para o card vermelho                 | ⬜     |
-| 2.3e | Cores atualizam automaticamente sem recarregar a página          | ⬜     |
+| 2.3a | Card `verde` → menos de 1h sem resposta                         | ✅     |
+| 2.3b | Card `amarelo` → entre 1h e 3h sem resposta                     | ✅     |
+| 2.3c | Card `vermelho pulsante` → mais de 3h sem resposta              | ✅     |
+| 2.3d | Criar animação CSS de pulso para o card vermelho                 | ✅     |
+| 2.3e | Cores atualizam automaticamente sem recarregar a página          | ✅     |
 
 ---
 
@@ -229,11 +235,11 @@ Projeto roda localmente. Layout base aparece com sidebar, header e navegação. 
 
 | #   | Tarefa                                                                | Status |
 |-----|-----------------------------------------------------------------------|--------|
-| 2.4a | Instalar e configurar `@hello-pangea/dnd` ou `dnd-kit`              | ⬜     |
-| 2.4b | Permitir arrastar card de uma coluna para outra                      | ⬜     |
-| 2.4c | Ao soltar, atualizar `funnel_stage` do lead (estado local por agora) | ⬜     |
-| 2.4d | Registrar movimentação no histórico local (mock `lead_history`)      | ⬜     |
-| 2.4e | Drag-and-drop funcional no mobile (touch)                            | ⬜     |
+| 2.4a | Instalar e configurar `@hello-pangea/dnd` ou `dnd-kit`              | ✅     |
+| 2.4b | Permitir arrastar card de uma coluna para outra                      | ✅     |
+| 2.4c | Ao soltar, atualizar `funnel_stage` do lead (estado local por agora) | ✅     |
+| 2.4d | Registrar movimentação no histórico local (mock `lead_history`)      | ✅     |
+| 2.4e | Drag-and-drop funcional no mobile (touch)                            | ✅     |
 
 ---
 
@@ -241,13 +247,13 @@ Projeto roda localmente. Layout base aparece com sidebar, header e navegação. 
 
 | #   | Tarefa                                                           | Status |
 |-----|------------------------------------------------------------------|--------|
-| 2.5a | Ao clicar no card, abrir painel lateral (`Sheet` / `Drawer`)   | ⬜     |
-| 2.5b | Exibir: nome, canal, data/hora de entrada, etapa atual         | ⬜     |
-| 2.5c | Exibir histórico de movimentações (log com timestamps)          | ⬜     |
-| 2.5d | Exibir observações registradas (placeholder para M3)            | ⬜     |
-| 2.5e | Exibir follow-ups agendados (placeholder para M3)               | ⬜     |
-| 2.5f | Botão para fechar o painel                                      | ⬜     |
-| 2.5g | Painel abre em tela cheia no mobile                             | ⬜     |
+| 2.5a | Ao clicar no card, abrir painel lateral (`Sheet` / `Drawer`)   | ✅     |
+| 2.5b | Exibir: nome, canal, data/hora de entrada, etapa atual         | ✅     |
+| 2.5c | Exibir histórico de movimentações (log com timestamps)          | ✅     |
+| 2.5d | Exibir observações registradas (placeholder para M3)            | ✅     |
+| 2.5e | Exibir follow-ups agendados (placeholder para M3)               | ✅     |
+| 2.5f | Botão para fechar o painel                                      | ✅     |
+| 2.5g | Painel abre em tela cheia no mobile                             | ✅     |
 
 ---
 
@@ -645,7 +651,7 @@ Sistema em produção na Vercel. Funcionando com dados reais. Todos os usuários
 | #  | Milestone                        | Foco                              | Status |
 |----|----------------------------------|-----------------------------------|--------|
 | M1 | Fundação: Projeto + Layout       | Setup, tipos, mocks, UI base     | ✅     |
-| M2 | Kanban Core                      | Colunas, cards, drag-drop, cores | ⬜     |
+| M2 | Kanban Core                      | Colunas, cards, drag-drop, cores | ✅     |
 | M3 | Operação da Vendedora            | Observações, follow-ups, agenda  | ⬜     |
 | M4 | Dashboard Gerencial              | Métricas, gráficos, filtros      | ⬜     |
 | M5 | Auth + Banco (Supabase)          | Login, migrations, RLS, Realtime | ⬜     |
