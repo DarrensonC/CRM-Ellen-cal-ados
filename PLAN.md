@@ -34,7 +34,7 @@
 |----|----------------------------------|--------|------------|------------------------------------------------------|
 | M1 | Fundação — Projeto + Layout      | ✅     | —          | Projeto rodando com layout base e rotas              |
 | M2 | Kanban Core                      | ✅     | M1         | Kanban visual com cards, drag-and-drop e alertas     |
-| M3 | Operação da Vendedora            | ⬜     | M2         | Painel do lead, observações, follow-ups, calendário  |
+| M3 | Operação da Vendedora            | ✅     | M2         | Painel do lead, observações, follow-ups, calendário  |
 | M4 | Dashboard Gerencial              | ⬜     | M2         | Indicadores em tempo real para gestão                |
 | M5 | Auth + Banco (Supabase)          | ⬜     | M1         | Login funcional, RLS, dados reais no lugar dos mocks |
 | M6 | Automações                       | ⬜     | M2, M5     | Movimentação automática, notificações, lembretes     |
@@ -276,10 +276,10 @@ Kanban carrega com leads mockados em cada coluna. Cards exibem informações cor
 
 | #   | Tarefa                                                             | Status |
 |-----|--------------------------------------------------------------------|--------|
-| 3.1a | Campo de texto no painel lateral para nova observação             | ⬜     |
-| 3.1b | Salvar observação no estado local (mock)                          | ⬜     |
-| 3.1c | Exibir histórico de observações em ordem cronológica              | ⬜     |
-| 3.1d | Exibir nome da vendedora e timestamp em cada observação           | ⬜     |
+| 3.1a | Campo de texto no painel lateral para nova observação             | ✅     |
+| 3.1b | Salvar observação no estado local (mock)                          | ✅     |
+| 3.1c | Exibir histórico de observações em ordem cronológica              | ✅     |
+| 3.1d | Exibir nome da vendedora e timestamp em cada observação           | ✅     |
 
 ---
 
@@ -287,8 +287,8 @@ Kanban carrega com leads mockados em cada coluna. Cards exibem informações cor
 
 | #   | Tarefa                                                         | Status |
 |-----|----------------------------------------------------------------|--------|
-| 3.2a | Campo `faixa de valor de interesse` editável no painel        | ⬜     |
-| 3.2b | Valor aparece resumido no `LeadCard` no Kanban                | ⬜     |
+| 3.2a | Campo `faixa de valor de interesse` editável no painel        | ✅     |
+| 3.2b | Valor aparece resumido no `LeadCard` no Kanban                | ✅     |
 
 ---
 
@@ -296,14 +296,14 @@ Kanban carrega com leads mockados em cada coluna. Cards exibem informações cor
 
 | #   | Tarefa                                                              | Status |
 |-----|---------------------------------------------------------------------|--------|
-| 3.3a | Criar página `/calendar`                                           | ⬜     |
-| 3.3b | Instalar e configurar biblioteca de calendário                     | ⬜     |
-| 3.3c | Botão "Agendar Follow-up" no painel lateral do lead                | ⬜     |
-| 3.3d | Formulário de agendamento: data, hora e observação opcional        | ⬜     |
-| 3.3e | Follow-up agendado aparece no calendário                           | ⬜     |
-| 3.3f | Follow-up agendado aparece como badge no `LeadCard`                | ⬜     |
-| 3.3g | Vendedora pode marcar follow-up como feito (`done = true`)        | ⬜     |
-| 3.3h | Calendário funcional no mobile                                     | ⬜     |
+| 3.3a | Criar página `/calendar`                                           | ✅     |
+| 3.3b | Instalar e configurar biblioteca de calendário (react-day-picker) | ✅     |
+| 3.3c | Botão "Agendar Follow-up" no painel lateral do lead                | ✅     |
+| 3.3d | Formulário de agendamento: data, hora e observação opcional        | ✅     |
+| 3.3e | Follow-up agendado aparece no calendário                           | ✅     |
+| 3.3f | Follow-up agendado aparece como badge no `LeadCard`                | ✅     |
+| 3.3g | Vendedora pode marcar follow-up como feito (`done = true`)        | ✅     |
+| 3.3h | Calendário funcional no mobile                                     | ✅     |
 
 ---
 
@@ -311,13 +311,14 @@ Kanban carrega com leads mockados em cada coluna. Cards exibem informações cor
 
 | #   | Tarefa                                                                    | Status |
 |-----|---------------------------------------------------------------------------|--------|
-| 3.4a | Exibir no painel lateral o histórico completo de movimentações           | ⬜     |
-| 3.4b | Cada linha mostra: `de → para` + usuário + data/hora                    | ⬜     |
+| 3.4a | Exibir no painel lateral o histórico completo de movimentações           | ✅     |
+| 3.4b | Cada linha mostra: `de → para` + usuário + data/hora                    | ✅     |
 
 ---
 
-**Critério de conclusão do M3:**
-Vendedora consegue registrar observação, definir faixa de valor, agendar follow-up no calendário e visualizar o histórico completo do lead. Tudo funciona com dados locais (mock).
+**Critério de conclusão do M3:** ✅ Vendedora consegue registrar observação, definir faixa de valor, agendar follow-up no calendário e visualizar o histórico completo do lead. Tudo funciona com dados locais (mock).
+
+**Concluído em:** 2026-04-18 | Branch: `feature/seller-operations`
 
 ---
 
@@ -652,7 +653,7 @@ Sistema em produção na Vercel. Funcionando com dados reais. Todos os usuários
 |----|----------------------------------|-----------------------------------|--------|
 | M1 | Fundação: Projeto + Layout       | Setup, tipos, mocks, UI base     | ✅     |
 | M2 | Kanban Core                      | Colunas, cards, drag-drop, cores | ✅     |
-| M3 | Operação da Vendedora            | Observações, follow-ups, agenda  | ⬜     |
+| M3 | Operação da Vendedora            | Observações, follow-ups, agenda  | ✅     |
 | M4 | Dashboard Gerencial              | Métricas, gráficos, filtros      | ⬜     |
 | M5 | Auth + Banco (Supabase)          | Login, migrations, RLS, Realtime | ⬜     |
 | M6 | Automações                       | Cron jobs, notificações          | ⬜     |
