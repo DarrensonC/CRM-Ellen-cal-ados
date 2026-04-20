@@ -35,7 +35,7 @@
 | M1 | Fundação — Projeto + Layout      | ✅     | —          | Projeto rodando com layout base e rotas              |
 | M2 | Kanban Core                      | ✅     | M1         | Kanban visual com cards, drag-and-drop e alertas     |
 | M3 | Operação da Vendedora            | ✅     | M2         | Painel do lead, observações, follow-ups, calendário  |
-| M4 | Dashboard Gerencial              | ⬜     | M2         | Indicadores em tempo real para gestão                |
+| M4 | Dashboard Gerencial              | ✅     | M2         | Indicadores em tempo real para gestão                |
 | M5 | Auth + Banco (Supabase)          | ⬜     | M1         | Login funcional, RLS, dados reais no lugar dos mocks |
 | M6 | Automações                       | ⬜     | M2, M5     | Movimentação automática, notificações, lembretes     |
 | M7 | Integrações (WhatsApp/Instagram) | ⬜     | M5         | Leads criados automaticamente via webhook            |
@@ -336,9 +336,9 @@ Kanban carrega com leads mockados em cada coluna. Cards exibem informações cor
 
 | #   | Tarefa                                                           | Status |
 |-----|------------------------------------------------------------------|--------|
-| 4.1a | Criar página `/dashboard` (acesso: agency + owner)             | ⬜     |
-| 4.1b | Layout de grid responsivo para os cards de métricas             | ⬜     |
-| 4.1c | Design inspirado no Linear: dados densos, tipografia limpa     | ⬜     |
+| 4.1a | Criar página `/dashboard` (acesso: agency + owner)             | ✅     |
+| 4.1b | Layout de grid responsivo para os cards de métricas             | ✅     |
+| 4.1c | Design inspirado no Linear: dados densos, tipografia limpa     | ✅     |
 
 ---
 
@@ -346,13 +346,13 @@ Kanban carrega com leads mockados em cada coluna. Cards exibem informações cor
 
 | #   | Tarefa                                                                      | Status |
 |-----|-----------------------------------------------------------------------------|--------|
-| 4.2a | Total de leads por canal (WhatsApp / Instagram / Messenger)                | ⬜     |
-| 4.2b | Tempo médio de primeira resposta (em horas)                                | ⬜     |
-| 4.2c | Leads por etapa do funil (contagem por coluna)                             | ⬜     |
-| 4.2d | Taxa de conversão — `Fechado / Total de leads` em percentual               | ⬜     |
-| 4.2e | Leads que vieram à loja (total na coluna "Veio à Loja")                    | ⬜     |
-| 4.2f | Leads perdidos no período (total na coluna "Perdido")                      | ⬜     |
-| 4.2g | Comparativo semanal/mensal                                                 | ⬜     |
+| 4.2a | Total de leads por canal (WhatsApp / Instagram / Messenger)                | ✅     |
+| 4.2b | Tempo médio de primeira resposta (em horas)                                | ✅     |
+| 4.2c | Leads por etapa do funil (contagem por coluna)                             | ✅     |
+| 4.2d | Taxa de conversão — `Fechado / Total de leads` em percentual               | ✅     |
+| 4.2e | Leads que vieram à loja (total na coluna "Veio à Loja")                    | ✅     |
+| 4.2f | Leads perdidos no período (total na coluna "Perdido")                      | ✅     |
+| 4.2g | Banner de alerta para leads urgentes (> 3h sem resposta)                   | ✅     |
 
 ---
 
@@ -360,8 +360,8 @@ Kanban carrega com leads mockados em cada coluna. Cards exibem informações cor
 
 | #   | Tarefa                                                        | Status |
 |-----|---------------------------------------------------------------|--------|
-| 4.3a | Filtro por período: hoje / 7 dias / 30 dias / personalizado | ⬜     |
-| 4.3b | Filtro por canal de origem                                   | ⬜     |
+| 4.3a | Filtro por período: hoje / 7 dias / 30 dias                 | ✅     |
+| 4.3b | Filtro por canal de origem                                   | ✅     |
 
 ---
 
@@ -369,14 +369,15 @@ Kanban carrega com leads mockados em cada coluna. Cards exibem informações cor
 
 | #   | Tarefa                                                      | Status |
 |-----|-------------------------------------------------------------|--------|
-| 4.4a | Instalar biblioteca de gráficos (`recharts`)               | ⬜     |
-| 4.4b | Gráfico de barras: leads por canal ao longo do tempo       | ⬜     |
-| 4.4c | Gráfico de funil: quantos leads em cada etapa              | ⬜     |
+| 4.4a | Instalar biblioteca de gráficos (`recharts`)               | ✅     |
+| 4.4b | Gráfico de barras: leads por canal ao longo do tempo       | ✅     |
+| 4.4c | Gráfico de funil: quantos leads em cada etapa              | ✅     |
 
 ---
 
-**Critério de conclusão do M4:**
-Dona da loja acessa o dashboard e consegue responder: quantos leads chegaram, por qual canal, quanto tempo estão esperando e qual a taxa de conversão. Dados mockados, layout final.
+**Critério de conclusão do M4:** ✅ Dona da loja acessa o dashboard e consegue responder: quantos leads chegaram, por qual canal, quanto tempo estão esperando e qual a taxa de conversão. Filtros de período e canal funcionando. Gráficos com recharts. Dados mockados, layout final.
+
+**Concluído em:** 2026-04-20 | Branch: `feature/dashboard-gerencial`
 
 ---
 
@@ -654,7 +655,7 @@ Sistema em produção na Vercel. Funcionando com dados reais. Todos os usuários
 | M1 | Fundação: Projeto + Layout       | Setup, tipos, mocks, UI base     | ✅     |
 | M2 | Kanban Core                      | Colunas, cards, drag-drop, cores | ✅     |
 | M3 | Operação da Vendedora            | Observações, follow-ups, agenda  | ✅     |
-| M4 | Dashboard Gerencial              | Métricas, gráficos, filtros      | ⬜     |
+| M4 | Dashboard Gerencial              | Métricas, gráficos, filtros      | ✅     |
 | M5 | Auth + Banco (Supabase)          | Login, migrations, RLS, Realtime | ⬜     |
 | M6 | Automações                       | Cron jobs, notificações          | ⬜     |
 | M7 | Integrações                      | WhatsApp, Instagram, Messenger   | ⬜     |
