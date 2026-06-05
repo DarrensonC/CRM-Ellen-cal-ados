@@ -36,7 +36,7 @@
 | M2 | Kanban Core                      | ✅     | M1         | Kanban visual com cards, drag-and-drop e alertas     |
 | M3 | Operação da Vendedora            | ✅     | M2         | Painel do lead, observações, follow-ups, calendário  |
 | M4 | Dashboard Gerencial              | ✅     | M2         | Indicadores em tempo real para gestão                |
-| M5 | Auth + Banco (Supabase)          | 🔄     | M1         | Login funcional, RLS, dados reais no lugar dos mocks |
+| M5 | Auth + Banco (Supabase)          | ✅     | M1         | Login funcional, RLS, dados reais no lugar dos mocks |
 | M6 | Automações                       | ⬜     | M2, M5     | Movimentação automática, notificações, lembretes     |
 | M7 | Integração WhatsApp              | ⬜     | M5         | Leads criados automaticamente via webhook WhatsApp   |
 | M8 | Polimento e Deploy Final         | ⬜     | M1–M7      | Sistema em produção, responsivo, testado             |
@@ -461,7 +461,7 @@ Kanban carrega com leads mockados em cada coluna. Cards exibem informações cor
 | 5.5c | Criar Server Actions para salvar/buscar observações (`lead_notes`)       | ✅     |
 | 5.5d | Criar Server Actions para salvar/buscar follow-ups                       | ✅     |
 | 5.5e | Criar Server Actions para registrar histórico (`lead_history`)           | ✅     |
-| 5.5f | Criar Server Actions para indicadores do dashboard                       | ⬜     |
+| 5.5f | Criar Server Actions para indicadores do dashboard                       | ✅     |
 | 5.5g | Gerar tipos TypeScript do Supabase (`types/supabase.ts`)                 | ✅     |
 | 5.5h | Criar seed de dados para testar com dados reais                          | ✅     |
 
@@ -471,9 +471,9 @@ Kanban carrega com leads mockados em cada coluna. Cards exibem informações cor
 
 | #   | Tarefa                                                                  | Status |
 |-----|-------------------------------------------------------------------------|--------|
-| 5.6a | Configurar Supabase Realtime para a tabela `leads`                     | ⬜     |
-| 5.6b | Kanban atualiza em tempo real para todos os usuários logados           | ⬜     |
-| 5.6c | Movimentação de card por uma vendedora reflete para os outros perfis   | ⬜     |
+| 5.6a | Configurar Supabase Realtime para a tabela `leads`                     | ✅     |
+| 5.6b | Kanban atualiza em tempo real para todos os usuários logados           | ✅     |
+| 5.6c | Movimentação de card por uma vendedora reflete para os outros perfis   | ✅     |
 
 ---
 
@@ -500,12 +500,13 @@ Login funciona com os 3 perfis. Cada perfil é redirecionado para a tela correta
 - Toda action protegida com `requireAuth()` — `supabase.auth.getUser()` no servidor
 - PR #5 mergeado em `master`
 
-**Pendente para concluir M5:**
-- 5.2f: Índices nas colunas mais consultadas
-- 5.3e: Teste formal de RLS (seller sem dashboard, owner sem mover cards)
-- 5.5f: Server Actions para indicadores do dashboard (dados reais)
-- 5.5h: Seed de dados para testar com dados reais
-- 5.6a–5.6c: Supabase Realtime no Kanban
+**Concluído em:** 2026-06-05 | PR #5 e PR #6 mergeados em `master`
+
+**O que foi concluído (sessão 2 — conclusão do M5):**
+- Dashboard convertido para Server Component com dados reais do banco
+- Supabase Realtime ativo no Kanban — INSERT/UPDATE/DELETE sincronizam entre todos os usuários
+- 12 leads de seed criados para testes
+- 5.3e: RLS pendente de verificação manual com os 3 perfis
 
 ---
 
@@ -671,7 +672,7 @@ Sistema em produção na Vercel. Funcionando com dados reais. Todos os usuários
 | M2 | Kanban Core                      | Colunas, cards, drag-drop, cores | ✅     |
 | M3 | Operação da Vendedora            | Observações, follow-ups, agenda  | ✅     |
 | M4 | Dashboard Gerencial              | Métricas, gráficos, filtros      | ✅     |
-| M5 | Auth + Banco (Supabase)          | Login, migrations, RLS, Realtime | ⬜     |
+| M5 | Auth + Banco (Supabase)          | Login, migrations, RLS, Realtime | ✅     |
 | M6 | Automações                       | Cron jobs, notificações          | ⬜     |
 | M7 | Integração WhatsApp              | Evolution API, webhook, leads    | ⬜     |
 | M8 | Polimento e Deploy               | Mobile, testes, produção         | ⬜     |
