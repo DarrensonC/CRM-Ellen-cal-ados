@@ -38,7 +38,7 @@
 | M4 | Dashboard Gerencial              | ✅     | M2         | Indicadores em tempo real para gestão                |
 | M5 | Auth + Banco (Supabase)          | 🔄     | M1         | Login funcional, RLS, dados reais no lugar dos mocks |
 | M6 | Automações                       | ⬜     | M2, M5     | Movimentação automática, notificações, lembretes     |
-| M7 | Integrações (WhatsApp/Instagram) | ⬜     | M5         | Leads criados automaticamente via webhook            |
+| M7 | Integração WhatsApp              | ⬜     | M5         | Leads criados automaticamente via webhook WhatsApp   |
 | M8 | Polimento e Deploy Final         | ⬜     | M1–M7      | Sistema em produção, responsivo, testado             |
 
 ---
@@ -410,7 +410,7 @@ Kanban carrega com leads mockados em cada coluna. Cards exibem informações cor
 | 5.2c | Criar tabela `lead_notes` (id, lead_id, user_id, content, value_range, created_at) | ✅ |
 | 5.2d | Criar tabela `lead_history` (id, lead_id, user_id, from_stage, to_stage, changed_at) | ✅ |
 | 5.2e | Criar tabela `followups` (id, lead_id, user_id, scheduled_at, notes, done)   | ✅     |
-| 5.2f | Criar índices nas colunas mais consultadas                                    | ⬜     |
+| 5.2f | Criar índices nas colunas mais consultadas                                    | ✅     |
 
 ---
 
@@ -463,7 +463,7 @@ Kanban carrega com leads mockados em cada coluna. Cards exibem informações cor
 | 5.5e | Criar Server Actions para registrar histórico (`lead_history`)           | ✅     |
 | 5.5f | Criar Server Actions para indicadores do dashboard                       | ⬜     |
 | 5.5g | Gerar tipos TypeScript do Supabase (`types/supabase.ts`)                 | ✅     |
-| 5.5h | Criar seed de dados para testar com dados reais                          | ⬜     |
+| 5.5h | Criar seed de dados para testar com dados reais                          | ✅     |
 
 ---
 
@@ -550,11 +550,13 @@ Leads se movem automaticamente sem intervenção manual. Notificações aparecem
 
 ---
 
-## MILESTONE 7 — Integrações (WhatsApp / Instagram / Messenger)
+## MILESTONE 7 — Integração WhatsApp (Evolution API)
 
-> **Objetivo:** Leads chegam automaticamente ao CRM a partir das mensagens recebidas nos canais.
+> **Objetivo:** Leads chegam automaticamente ao CRM a partir das mensagens recebidas no WhatsApp da loja.
 >
 > **Entrega:** Cliente manda mensagem no WhatsApp → card criado automaticamente no Kanban.
+>
+> **Escopo:** Somente WhatsApp via Evolution API. Instagram e Messenger fora do escopo.
 
 ---
 
@@ -571,33 +573,19 @@ Leads se movem automaticamente sem intervenção manual. Notificações aparecem
 
 ---
 
-### 7.2 Instagram Direct e Messenger — Meta Graph API
-
-| #   | Tarefa                                                                               | Status |
-|-----|--------------------------------------------------------------------------------------|--------|
-| 7.2a | Configurar aplicativo no Meta for Developers                                        | ⬜     |
-| 7.2b | Obter permissões: `instagram_manage_messages`, `pages_messaging`                    | ⬜     |
-| 7.2c | Criar Route Handler (`/api/webhooks/meta`) para receber eventos                     | ⬜     |
-| 7.2d | Primeira mensagem no Instagram Direct → criar lead com `channel = instagram`        | ⬜     |
-| 7.2e | Primeira mensagem no Messenger → criar lead com `channel = messenger`               | ⬜     |
-| 7.2f | Verificação do webhook Meta (endpoint GET)                                          | ⬜     |
-| 7.2g | Testar com conta real do Instagram e página do Facebook                              | ⬜     |
-
----
-
-### 7.3 Configurações de Integração (Painel Admin)
+### 7.2 Configurações de Integração (Painel Admin)
 
 | #   | Tarefa                                                           | Status |
 |-----|------------------------------------------------------------------|--------|
-| 7.3a | Criar página `/settings/integrations` (acesso: agency)          | ⬜     |
-| 7.3b | Exibir status de cada integração (ativa / inativa)              | ⬜     |
-| 7.3c | Campo para configurar token / URL da Evolution API              | ⬜     |
-| 7.3d | Salvar tokens de forma segura nas variáveis de ambiente         | ⬜     |
+| 7.2a | Criar página `/settings/integrations` (acesso: agency)          | ⬜     |
+| 7.2b | Exibir status da integração WhatsApp (ativa / inativa)          | ⬜     |
+| 7.2c | Campo para configurar token / URL da Evolution API              | ⬜     |
+| 7.2d | Salvar tokens de forma segura nas variáveis de ambiente         | ⬜     |
 
 ---
 
 **Critério de conclusão do M7:**
-Mensagem no WhatsApp da loja gera card no Kanban automaticamente. Mesmo fluxo funciona para Instagram Direct e Messenger.
+Mensagem no WhatsApp da loja gera card no Kanban automaticamente. Fluxo testado com número real.
 
 ---
 
@@ -685,7 +673,7 @@ Sistema em produção na Vercel. Funcionando com dados reais. Todos os usuários
 | M4 | Dashboard Gerencial              | Métricas, gráficos, filtros      | ✅     |
 | M5 | Auth + Banco (Supabase)          | Login, migrations, RLS, Realtime | ⬜     |
 | M6 | Automações                       | Cron jobs, notificações          | ⬜     |
-| M7 | Integrações                      | WhatsApp, Instagram, Messenger   | ⬜     |
+| M7 | Integração WhatsApp              | Evolution API, webhook, leads    | ⬜     |
 | M8 | Polimento e Deploy               | Mobile, testes, produção         | ⬜     |
 
 ---
