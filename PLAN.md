@@ -456,11 +456,11 @@ Kanban carrega com leads mockados em cada coluna. Cards exibem informações cor
 
 | #   | Tarefa                                                                    | Status |
 |-----|---------------------------------------------------------------------------|--------|
-| 5.5a | Criar Server Actions para buscar leads agrupados por `funnel_stage`      | ⬜     |
-| 5.5b | Criar Server Actions para atualizar `funnel_stage` (drag-and-drop)       | ⬜     |
-| 5.5c | Criar Server Actions para salvar/buscar observações (`lead_notes`)       | ⬜     |
-| 5.5d | Criar Server Actions para salvar/buscar follow-ups                       | ⬜     |
-| 5.5e | Criar Server Actions para registrar histórico (`lead_history`)           | ⬜     |
+| 5.5a | Criar Server Actions para buscar leads agrupados por `funnel_stage`      | ✅     |
+| 5.5b | Criar Server Actions para atualizar `funnel_stage` (drag-and-drop)       | ✅     |
+| 5.5c | Criar Server Actions para salvar/buscar observações (`lead_notes`)       | ✅     |
+| 5.5d | Criar Server Actions para salvar/buscar follow-ups                       | ✅     |
+| 5.5e | Criar Server Actions para registrar histórico (`lead_history`)           | ✅     |
 | 5.5f | Criar Server Actions para indicadores do dashboard                       | ⬜     |
 | 5.5g | Gerar tipos TypeScript do Supabase (`types/supabase.ts`)                 | ✅     |
 | 5.5h | Criar seed de dados para testar com dados reais                          | ⬜     |
@@ -482,7 +482,7 @@ Login funciona com os 3 perfis. Cada perfil é redirecionado para a tela correta
 
 **Em andamento desde:** 2026-06-05 | Branch: `feature/supabase-auth-banco` → mergeada em `master`
 
-**O que foi concluído nesta sessão:**
+**O que foi concluído (sessão 1 — 2026-06-05):**
 - Setup completo do Supabase (projeto, env vars, client browser + server SSR)
 - Todas as 5 tabelas criadas com migrations
 - RLS ativo em todas as tabelas com `get_my_role()` (SECURITY DEFINER — sem recursão)
@@ -490,10 +490,21 @@ Login funciona com os 3 perfis. Cada perfil é redirecionado para a tela correta
 - 3 usuários cadastrados e testados (agency, owner, seller)
 - Tipos TypeScript gerados (`types/supabase.ts`)
 
+**O que foi concluído (sessão 2 — 2026-06-05):**
+- 2 migrations aplicadas: enums `entrada`, `atendido`, `veio_a_loja` alinhados com o código; colunas `assigned_to` e `stage_entered_at` adicionadas à tabela `leads`
+- `lib/actions/leads.ts` — `fetchLeads`, `fetchLeadHistory`, `createLead`, `moveLeadStage`, `updateLeadValueRange`, `deleteLead` (com verificação de role no servidor)
+- `lib/actions/notes.ts` — `fetchNotes`, `createNote`
+- `lib/actions/followups.ts` — `fetchFollowups`, `createFollowup`, `toggleFollowupDone`
+- `KanbanContext` migrado: mock data substituído por Server Actions com optimistic updates e rollback automático
+- `KanbanBoard` atualizado com loading state
+- Toda action protegida com `requireAuth()` — `supabase.auth.getUser()` no servidor
+- PR #5 mergeado em `master`
+
 **Pendente para concluir M5:**
 - 5.2f: Índices nas colunas mais consultadas
 - 5.3e: Teste formal de RLS (seller sem dashboard, owner sem mover cards)
-- 5.5a–5.5h: Substituir mocks por dados reais do Supabase
+- 5.5f: Server Actions para indicadores do dashboard (dados reais)
+- 5.5h: Seed de dados para testar com dados reais
 - 5.6a–5.6c: Supabase Realtime no Kanban
 
 ---
