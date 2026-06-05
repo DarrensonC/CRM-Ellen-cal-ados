@@ -36,7 +36,7 @@
 | M2 | Kanban Core                      | ✅     | M1         | Kanban visual com cards, drag-and-drop e alertas     |
 | M3 | Operação da Vendedora            | ✅     | M2         | Painel do lead, observações, follow-ups, calendário  |
 | M4 | Dashboard Gerencial              | ✅     | M2         | Indicadores em tempo real para gestão                |
-| M5 | Auth + Banco (Supabase)          | ⬜     | M1         | Login funcional, RLS, dados reais no lugar dos mocks |
+| M5 | Auth + Banco (Supabase)          | 🔄     | M1         | Login funcional, RLS, dados reais no lugar dos mocks |
 | M6 | Automações                       | ⬜     | M2, M5     | Movimentação automática, notificações, lembretes     |
 | M7 | Integrações (WhatsApp/Instagram) | ⬜     | M5         | Leads criados automaticamente via webhook            |
 | M8 | Polimento e Deploy Final         | ⬜     | M1–M7      | Sistema em produção, responsivo, testado             |
@@ -395,9 +395,9 @@ Kanban carrega com leads mockados em cada coluna. Cards exibem informações cor
 
 | #   | Tarefa                                                            | Status |
 |-----|-------------------------------------------------------------------|--------|
-| 5.1a | Criar projeto no Supabase                                       | ⬜     |
-| 5.1b | Configurar variáveis de ambiente em `.env.local`                 | ⬜     |
-| 5.1c | Configurar Supabase Client (browser) e Server (SSR)             | ⬜     |
+| 5.1a | Criar projeto no Supabase                                       | ✅     |
+| 5.1b | Configurar variáveis de ambiente em `.env.local`                 | ✅     |
+| 5.1c | Configurar Supabase Client (browser) e Server (SSR)             | ✅     |
 
 ---
 
@@ -405,11 +405,11 @@ Kanban carrega com leads mockados em cada coluna. Cards exibem informações cor
 
 | #   | Tarefa                                                                         | Status |
 |-----|--------------------------------------------------------------------------------|--------|
-| 5.2a | Criar tabela `users` (id, email, name, role, created_at)                      | ⬜     |
-| 5.2b | Criar tabela `leads` (id, name, channel, status, funnel_stage, created_at, last_message_at) | ⬜ |
-| 5.2c | Criar tabela `lead_notes` (id, lead_id, user_id, content, value_range, created_at) | ⬜ |
-| 5.2d | Criar tabela `lead_history` (id, lead_id, user_id, from_stage, to_stage, changed_at) | ⬜ |
-| 5.2e | Criar tabela `followups` (id, lead_id, user_id, scheduled_at, notes, done)   | ⬜     |
+| 5.2a | Criar tabela `users` (id, email, name, role, created_at)                      | ✅     |
+| 5.2b | Criar tabela `leads` (id, name, channel, status, funnel_stage, created_at, last_message_at) | ✅ |
+| 5.2c | Criar tabela `lead_notes` (id, lead_id, user_id, content, value_range, created_at) | ✅ |
+| 5.2d | Criar tabela `lead_history` (id, lead_id, user_id, from_stage, to_stage, changed_at) | ✅ |
+| 5.2e | Criar tabela `followups` (id, lead_id, user_id, scheduled_at, notes, done)   | ✅     |
 | 5.2f | Criar índices nas colunas mais consultadas                                    | ⬜     |
 
 ---
@@ -418,10 +418,10 @@ Kanban carrega com leads mockados em cada coluna. Cards exibem informações cor
 
 | #   | Tarefa                                                                  | Status |
 |-----|-------------------------------------------------------------------------|--------|
-| 5.3a | Ativar RLS em todas as tabelas                                         | ⬜     |
-| 5.3b | Política: `agency` → acesso total (CRUD em tudo)                       | ⬜     |
-| 5.3c | Política: `owner` → leitura de leads, notas, histórico, dashboard     | ⬜     |
-| 5.3d | Política: `seller` → CRUD em leads/notas/followups, sem dashboard     | ⬜     |
+| 5.3a | Ativar RLS em todas as tabelas                                         | ✅     |
+| 5.3b | Política: `agency` → acesso total (CRUD em tudo)                       | ✅     |
+| 5.3c | Política: `owner` → leitura de leads, notas, histórico, dashboard     | ✅     |
+| 5.3d | Política: `seller` → CRUD em leads/notas/followups, sem dashboard     | ✅     |
 | 5.3e | Testar RLS: seller não acessa dashboard, owner não move cards          | ⬜     |
 
 **Matriz de permissões (referência do PRD):**
@@ -443,12 +443,12 @@ Kanban carrega com leads mockados em cada coluna. Cards exibem informações cor
 
 | #   | Tarefa                                                               | Status |
 |-----|----------------------------------------------------------------------|--------|
-| 5.4a | Configurar Supabase Auth (email + senha)                            | ⬜     |
-| 5.4b | Criar página de login (`/auth/login`)                               | ⬜     |
-| 5.4c | Criar middleware Next.js para proteger rotas autenticadas           | ⬜     |
-| 5.4d | Lógica de redirecionamento por perfil após login                    | ⬜     |
-| 5.4e | Página de logout                                                    | ⬜     |
-| 5.4f | Testar login com os 3 perfis                                        | ⬜     |
+| 5.4a | Configurar Supabase Auth (email + senha)                            | ✅     |
+| 5.4b | Criar página de login (`/auth/login`)                               | ✅     |
+| 5.4c | Criar middleware Next.js para proteger rotas autenticadas           | ✅     |
+| 5.4d | Lógica de redirecionamento por perfil após login                    | ✅     |
+| 5.4e | Página de logout                                                    | ✅     |
+| 5.4f | Testar login com os 3 perfis                                        | ✅     |
 
 ---
 
@@ -462,7 +462,7 @@ Kanban carrega com leads mockados em cada coluna. Cards exibem informações cor
 | 5.5d | Criar Server Actions para salvar/buscar follow-ups                       | ⬜     |
 | 5.5e | Criar Server Actions para registrar histórico (`lead_history`)           | ⬜     |
 | 5.5f | Criar Server Actions para indicadores do dashboard                       | ⬜     |
-| 5.5g | Gerar tipos TypeScript do Supabase (`types/supabase.ts`)                 | ⬜     |
+| 5.5g | Gerar tipos TypeScript do Supabase (`types/supabase.ts`)                 | ✅     |
 | 5.5h | Criar seed de dados para testar com dados reais                          | ⬜     |
 
 ---
@@ -479,6 +479,22 @@ Kanban carrega com leads mockados em cada coluna. Cards exibem informações cor
 
 **Critério de conclusão do M5:**
 Login funciona com os 3 perfis. Cada perfil é redirecionado para a tela correta. Todos os dados vêm do Supabase. RLS ativo e testado. Realtime funcionando no Kanban.
+
+**Em andamento desde:** 2026-06-05 | Branch: `feature/supabase-auth-banco` → mergeada em `master`
+
+**O que foi concluído nesta sessão:**
+- Setup completo do Supabase (projeto, env vars, client browser + server SSR)
+- Todas as 5 tabelas criadas com migrations
+- RLS ativo em todas as tabelas com `get_my_role()` (SECURITY DEFINER — sem recursão)
+- Auth completo: login, logout, middleware, redirect por role, proteção de rotas
+- 3 usuários cadastrados e testados (agency, owner, seller)
+- Tipos TypeScript gerados (`types/supabase.ts`)
+
+**Pendente para concluir M5:**
+- 5.2f: Índices nas colunas mais consultadas
+- 5.3e: Teste formal de RLS (seller sem dashboard, owner sem mover cards)
+- 5.5a–5.5h: Substituir mocks por dados reais do Supabase
+- 5.6a–5.6c: Supabase Realtime no Kanban
 
 ---
 
